@@ -1,0 +1,237 @@
+@import "../../../styles.scss";
+
+$boja-glavna: #2c3e50;
+$boja-akcent: #06174e;
+$boja-uspjeh: #1f2663;
+$boja-tekst-sekundarni: #666;
+$sjena: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+
+  h1 {
+    color: $boja-glavna;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  #listaVlastitihKolekcija {
+    .sadrzaj-okvir {
+      background: $boja-glavna;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.02),
+        0 15px 35px rgba(0, 0, 0, 0.05);
+      border: 1px solid $border-boja;
+      margin-bottom: 40px;
+    }
+  }
+  #poruka {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid #bee5eb;
+  }
+
+  // Forma za kreiranje (Kartica na vrhu)
+  .forma-kolekcija {
+    background: $boja-glavna;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: $sjena;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+
+    .statuskolekcije {
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        cursor: pointer;
+        width: auto;
+      }
+    }
+
+    input[type="file"] {
+      color: white;
+      font-size: 0.9rem;
+      margin: 10px 0;
+
+      &::file-selector-button {
+        padding: 8px 15px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        cursor: pointer;
+        margin-right: 10px;
+        transition: background 0.2s;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      }
+    }
+
+    h3 {
+      margin: 0;
+      color: $boja-glavna;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    textarea {
+      height: 80px;
+      resize: vertical;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button {
+      background-color: $boja-uspjeh;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background-color: color-mix(in srgb, $boja-uspjeh, black 15%);
+      }
+    }
+  }
+
+  // Grid s kolekcijama
+  .kolekcije-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+  }
+
+  .kolekcija-kartica {
+    background: $boja-glavna;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .istaknuta-slika {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+
+    h3 {
+      padding: 15px 15px 5px 15px;
+      margin: 0;
+      color: white;
+      font-size: 1.25rem;
+    }
+
+    p {
+      padding: 0 15px 15px 15px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .akcije {
+      display: flex;
+      margin-top: auto;
+
+      button,
+      .moj-gumb {
+        flex: 1;
+        display: block;
+        text-align: center;
+        background-color: $boja-akcent;
+        color: white;
+        text-decoration: none;
+        padding: 12px;
+        font-weight: bold;
+        border: none;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background 0.2s;
+
+        &:first-child {
+          border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        &:hover {
+          background-color: color-mix(in srgb, $boja-akcent, black 20%);
+        }
+      }
+    }
+  }
+
+  // Straničenje (kao na početnoj)
+  #navigacijaStranica {
+    margin-top: 40px;
+    text-align: center;
+
+    #navigacijaGumbi {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+
+      .stranica-gumb {
+        padding: 8px 14px;
+        border: 1px solid #ccc;
+        background: rgb(82, 81, 81);
+        cursor: pointer;
+        border-radius: 4px;
+
+        &:hover {
+          border-color: $boja-akcent;
+          color: $boja-akcent;
+        }
+        &.aktivan {
+          background-color: $boja-akcent;
+          color: white;
+          border-color: $boja-akcent;
+        }
+      }
+    }
+  }
+}

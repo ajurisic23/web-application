@@ -1,0 +1,70 @@
+<div class="container">
+    <h1>Filmovi u kolekciji:</h1>
+    @if (prikaziGumbZaBrisanje) {
+    <div class="postavke-kolekcije">
+        <button (click)="promijeniStatus()" [class]="jePrivatna ? 'btn-privatna' : 'btn-javna'">
+            {{ jePrivatna === 1 ? 'Učini kolekciju JAVNOM' : 'Učini kolekciju PRIVATNOM'
+            }}
+        </button>
+    </div>
+    }
+    <div class="sadrzaj-okvir">
+        @if (jePrijavljen) {
+        <div class="pretraga-okvir">
+            <input type="text" [(ngModel)]="pojamZaPretragu" (keyup)="pretraziSadrzaj()"
+                placeholder="Filtriraj filmove u kolekciji (minimalno 3 znaka)...">
+        </div>
+        }
+        <div class="filmovi-grid">
+            @for (f of filmovi; track f.id) {
+            <div class="film-kartica">
+                <div class="poster-okvir">
+                    <img [src]="'https://image.tmdb.org/t/p/w600_and_h900_bestv2/'+f.vanjska_putanja" [alt]="f.naziv">
+                </div>
+                <div class="info">
+                    <h3>{{ f.naziv }}</h3>
+                    <p class="opis">
+                        @if (prosiri.has(f.id)) {
+                        {{ f.opis }}
+                        } @else {
+                        {{ f.opis | slice:0:150 }}{{ f.opis.length > 150 ? '...' : '' }}
+                        }
+                        @if (f.opis.length > 150) {
+                        <span class="prikazi-vise" (click)="toggleOpis(f.id)">
+                            {{ prosiri.has(f.id) ? ' Prikaži manje' : ' Prikaži više' }}
+                        </span>
+                        }
+                    </p>
+                    <div class="detalji-meta">
+                        <span>Datum: {{ f.datum }}</span>
+                        <span>Izvor: {{ f.izvor }}</span>
+                    </div>
+                    <button (click)="prikaziMetapodatke(f)" class="btn-meta">
+                        {{ f.prikaziMeta ? 'Sakrij' : 'Prikaži metapodatke' }}
+                    </button>
+                    @if (f.prikaziMeta) {
+                    <div class="meta-ekspanzija">
+                        @if (!f.metaPodaci) {
+                        <p>Učitavanje detalja...</p>
+                        } @else {
+                        <div class="meta-lista">
+                            <p><strong>Originalni naslov:</strong> {{ f.metaPodaci.originalni_naslov }}</p>
+                            <p><strong>Jezik:</strong> {{ f.metaPodaci.jezik }}</p>
+                            <p><strong>Trajanje:</strong> {{ f.metaPodaci.trajanje }}</p>
+                            <p><strong>Budžet:</strong> {{ f.metaPodaci.budzet }}</p>
+                            <p><strong>Status:</strong> {{ f.metaPodaci.status }}</p>
+                            <p class="izvor-meta"><i>Tip: {{ f.metaPodaci.tip }}</i></p>
+                        </div>
+                        }
+                    </div>
+                    }
+                    @if (prikaziGumbZaBrisanje) {
+                    <button class="btn-obrisi" (click)="ukloniFilm(f.id)">Ukloni iz kolekcije</button>
+                    }
+                </div>
+            </div>
+
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+<div class="container">
+    <h2>Aktivacija računa</h2>
+    <p>Vaš račun još nije verifikovan, unesite kod za verifikaciju koji vam je stigao na mail.</p>
+    <input type="text" [(ngModel)]="kod" placeholder="12345">
+    <button (click)="potvrdi()">Aktiviraj račun</button>
+    <p>{{ greska }}</p>
+</div>

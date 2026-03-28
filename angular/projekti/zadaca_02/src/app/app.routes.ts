@@ -1,0 +1,22 @@
+import { Routes } from '@angular/router';
+import { PocetnaComponent } from './komponente/pocetna/pocetna';
+import { PrijavaComponent } from './komponente/prijava/prijava';
+import { RegistracijaComponent } from './komponente/registracija/registracija';
+import { FilmoviPretrazivanjeComponent } from './komponente/filmovi-pretrazivanje/filmovi-pretrazivanje';
+import { MojeKolekcijeComponent } from './komponente/moje-kolekcije/moje-kolekcije';
+import { KorisniciComponent } from './komponente/korisnici/korisnici';
+import { Dokumentacija } from './komponente/dokumentacija/dokumentacija';
+import { Aktivacija } from './komponente/aktivacija/aktivacija';
+import { SadrzajKolekcijeComponent } from './komponente/sadrzaj-kolekcije-component/sadrzaj-kolekcije-component';
+export const routes: Routes = [
+  { path: '', component: PocetnaComponent },
+  { path: 'prijava', component: PrijavaComponent },
+  { path: 'registracija', component: RegistracijaComponent },
+  { path: 'korisnici', component: KorisniciComponent },
+  { path: 'dokumentacija', component: Dokumentacija },
+  { path: 'aktivacija', component: Aktivacija },
+  { path: 'filmoviPretrazivanje', component: FilmoviPretrazivanjeComponent },
+  { path: 'mojeKolekcije', component: MojeKolekcijeComponent },
+  { path: 'kolekcija/:id', component: SadrzajKolekcijeComponent },
+  { path: '**', redirectTo: '' },
+];

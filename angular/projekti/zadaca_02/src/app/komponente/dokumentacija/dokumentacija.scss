@@ -1,0 +1,125 @@
+@import "../../../styles.scss";
+
+$color-primary: #333;
+$color-success: #28a745;
+$color-danger: #dc3545;
+$color-warning: #ffc107;
+$bg-light: #f4f4f4;
+$border-color: #ddd;
+
+#glavniSadrzaj {
+  padding: 10px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-bottom: 15px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  section {
+    margin-bottom: 20px;
+  }
+  #profilnaSekcija {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 10px;
+    background: #2c3e50;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    #profilnaSlikaKontejner {
+      img {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid $boja-pozadine-tamna;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    #osobniPodaci {
+      background: rgba($boja-pozadine-tamna, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+
+      .podatak {
+        margin: 0;
+        padding: 12px 0;
+        font-size: 1.15rem;
+        color: #fffdfd;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        span[id^="oznaka"] {
+          font-weight: 800;
+          color: white;
+          min-width: 110px;
+          display: inline-block;
+          text-transform: uppercase;
+          font-size: 0.8rem;
+          letter-spacing: 1px;
+        }
+
+        span:not([id^="oznaka"]) {
+          font-weight: 400;
+          color: white;
+          padding-left: 10px;
+        }
+      }
+    }
+  }
+
+  #dodatnaSekcija {
+    margin: 25px 0;
+    text-align: center;
+
+    h2 {
+      font-size: 1.3rem;
+      color: $boja-pozadine-tamna;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: $boja-akcenta;
+        margin: 5px auto 0;
+        border-radius: 2px;
+      }
+    }
+
+    #dodatnaSlikaKontejner {
+      margin-top: 10px;
+
+      img {
+        max-width: 70%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid $border-color;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s ease;
+        cursor: pointer;
+
+        &:hover {
+          transform: scale(1.02);
+        }
+      }
+    }
+  }
+
+  table {
+    @include moderna-tablica($boja-glavna);
+  }
+}

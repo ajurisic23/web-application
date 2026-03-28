@@ -1,0 +1,38 @@
+<main>
+    <section id="kontejnerKolekcija">
+        <h2>Pregledaj javno dostupne kolekcije</h2>
+
+        @if (ucitavanje) {
+        <p>Učitavanje javnih kolekcija...</p>
+        } @else if (kolekcije.length === 0) {
+        <p>Trenutno nema javnih kolekcija.</p>
+        } @else {
+        <div class="sadrzaj-okvir">
+            <div class="kolekcije-grid">
+                @for (k of kolekcije; track k.id) {
+                <div class="kolekcija-kartica">
+                    <img [src]="k.putanja_slike ? (auth.konf.value.restServis + k.putanja_slike) : '/default.jpg'"
+                        (click)="otvoriKolekciju(k.id)" style="cursor: pointer;">
+                    <h3>{{ k.naziv }}</h3>
+                    <p>{{ k.opis || 'Nema opisa' }}</p>
+                    <a [routerLink]="['/kolekcija', k.id]">Pregledaj sadržaj</a>
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </section>
+
+    @if (stranicenje && stranicenje.ukupno > 1) {
+    <div id="navigacijaStranica">
+        <span id="infoStranicenja">Stranica {{ stranicenje.trenutna }} od {{ stranicenje.ukupno }}.</span>
+        <div id="navigacijaGumbi">
+            @for (s of stranicenje.nizStranica; track s) {
+            <button class="stranica-gumb" [class.aktivan]="s === stranicenje.trenutna" (click)="ucitajKolekcije(s)">
+                {{ s }}
+            </button>
+            }
+        </div>
+    </div>
+    }
+</main>

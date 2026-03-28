@@ -1,0 +1,5 @@
+@import "../../../styles.scss";
+
+section {
+  @include stil-forme-kartica(500px);
+}

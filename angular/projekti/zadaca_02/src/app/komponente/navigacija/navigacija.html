@@ -1,0 +1,22 @@
+<nav>
+    <ul class="dinamickaNavigacija">
+        <li><a routerLink="/">Početna</a></li>
+        <li><a routerLink="/dokumentacija">Dokumentacija</a></li>
+
+        @if (auth.uloga >= 1) {
+        <li><a routerLink="/mojeKolekcije">Moje kolekcije</a></li>
+        <li><a routerLink="/filmoviPretrazivanje">Pretraga i dodavanje</a></li>
+
+        @if (auth.uloga === 3) {
+        <li><a routerLink="/korisnici">Korisnici</a></li>
+        }
+
+        <li class="desno"><a (click)="odjava()" routerLink="/">Odjava</a></li>
+        }
+
+        @if (auth.uloga === 0) {
+        <li class="desno"><a routerLink="/prijava">Prijava</a></li>
+        <li><a routerLink="/registracija">Registracija</a></li>
+        }
+    </ul>
+</nav>

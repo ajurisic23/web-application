@@ -1,0 +1,101 @@
+@import "../../../styles.scss";
+
+$boja-glavna: #2c3e50;
+$boja-akcent: #06174e;
+$border-boja: #dee2e6;
+
+section {
+  padding: 20px;
+
+  h2 {
+    color: $boja-glavna;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  #porukadodan {
+    color: $boja-glavna;
+    font-family: inherit;
+    font-weight: 600;
+    margin: 10px 0;
+  }
+
+  @keyframes porukaAnimacija {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -40%) scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  input[type="text"] {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0 auto 30px auto;
+    padding: 12px 15px;
+    border: 1px solid $border-boja;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    &:focus {
+      outline: none;
+      border-color: $boja-akcent;
+      box-shadow: 0 0 5px rgba($boja-akcent, 0.2);
+    }
+  }
+
+  table {
+    @include moderna-tablica($boja-glavna);
+
+    img {
+      width: 100px;
+    }
+  }
+
+  // Straničenje na dnu
+  div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+
+    span {
+      font-weight: 500;
+      color: $boja-glavna;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: 1px solid $boja-akcent;
+      background: white;
+      color: $boja-akcent;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+
+      &:hover:not(:disabled) {
+        background-color: $boja-akcent;
+        color: white;
+      }
+
+      &:disabled {
+        border-color: #ccc;
+        color: #999;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  #poruka {
+    text-align: center;
+    color: #e67e22;
+    font-weight: bold;
+    margin-bottom: 22px;
+  }
+}

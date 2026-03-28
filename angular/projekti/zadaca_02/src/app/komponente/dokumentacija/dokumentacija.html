@@ -1,0 +1,493 @@
+<main id="glavniSadrzaj">
+    <section id="profilnaSekcija">
+        <div id="profilnaSlikaKontejner">
+            <img id="profilnaSlika" [src]="serverUrl + '/dokumentacija/ajurisic23.jpg'" alt="Moja Profilna Slika">
+        </div>
+
+        <div id="osobniPodaci">
+            <p class="podatak">
+                <span id="oznakaIme">Ime:</span>
+                <span id="ime">Andrej</span>
+            </p>
+            <p class="podatak">
+                <span id="oznakaPrezime">Prezime:</span>
+                <span id="prezime">Jurišić</span>
+            </p>
+            <p class="podatak">
+                <span id="oznakaEmail">Email:</span>
+                <span id="email">ajurisic23@foi.hr</span>
+            </p>
+        </div>
+    </section>
+
+    <section id="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Uloga</th>
+                    <th>Funkcionalnost</th>
+                    <th>Opis</th>
+                    <th>Status implementacije</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="separator">
+                    <td colspan="5">NAPOMENE!</td>
+                </tr>
+                <tr>
+                    <td>Korisnik</td>
+                    <td>Kolekcije</td>
+                    <td>
+                        Funkcionalnosti sa kolekcijama mogu se testirati moderatorom ili adminom jer oni nakon kreiranja
+                        kolekcije imaju tu kolekciju, na obicnim korisnicima se ne moze testirati dobar dio jer
+                        funkcionalnost za dodjelu kolekcija nije implementirana.
+                    </td>
+                    <td>
+                        <span> </span>
+                    </td>
+                </tr>
+                <tr class="separator">
+                    <td colspan="5"></td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Početna</td>
+                    <td>
+                        1. vidi pregled javnih kolekcija sa istaknutom slikom<br>
+                        2. vidi javne multimedijske sadržaje u kolekciji
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1. Napravljeno</span><br>
+                        <span class="status-item status-napravljeno">2. Napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Dokumentacija</td>
+                    <td>1. Prikazuje stranicu dokumentacija.html opisanu kasnije.</td>
+                    <td><span class="status-item status-napravljeno">1. Napravljeno</span></td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Prijava, Odjava</td>
+                    <td>
+                        1. Korisnik se može prijaviti ili odjaviti. Prilikom prijave kreira se sesija dok se kod odjave
+                        ista briše.<br>
+                        2. Ako tri puta unese pogrešna lozinka račun se blokira i administrator ga mora odblokirati.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1. Napravljeno</span><br>
+                        <span class="status-item status-napravljeno">2. Napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Registracija</td>
+                    <td>Gost se može samostalno registrirati kao novi korisnik. Kod dodavanja mora obavezno unijeti
+                        email, korisničko ime i lozinku.Opcionalno može unijeti ime, prezime i još barem 3 druga podatka
+                        po vlastitom odabiru. Lozinka se NE SMIJE spremiti u čitljivom obliku i treba koristiti sol kod
+                        spremanja. </td>
+                    <td><span class="status-item status-napravljeno">1. Napravljeno</span></td>
+                </tr>
+                <tr>
+                    <td>Korisnik</td>
+                    <td>Kolekcije</td>
+                    <td>
+                        1. Vidi pregled svojih kolekcija sa istaknutom slikom.<br>
+                        2. Može pregledati kolekciju i vidjeti multimedijske sadržaje odabrane kolekcije.<br>
+                        3. Može promijeniti kolekciju u javnu/privatnu i promijeniti istaknutu sliku kolekcije.<br>
+                        4. Može dodavati nove multimedijske sadržaje u kolekciju i brisati postojeće. Svaki sadržaj može
+                        biti javan ili privatan.<br>
+                        5. Može vidjeti metapodatke sadržaja (naziv, autor, datum, veličina, tip, ...).
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1. Napravljeno</span><br>
+                        <span class="status-item status-napravljeno">2. Napravljeno</span>
+                        <span class="status-item status-napravljeno">3. Napravljeno</span><br>
+                        <span class="status-item status-napravljeno">4. Napravljeno</span><br>
+                        <span class="status-item status-napravljeno">5. Napravljeno</span><br>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td>Korisnik</td>
+                    <td>Sadržaj</td>
+                    <td>
+                        1. Može pretraživati multimedijske sadržaje dohvaćene iz TMDB servisa. Upisom naziva pretražuju
+                        se zapisi TMDB servisa (npr. filmovi, serije, kompanije, ...).<br>
+                        2. Odabirom zapisa prikazuju se multimedijski sadržaji (slika, video).<br>
+                        3. Mogu se zapisi dodati u kolekcije za kojima korisnik može upravljati, slika i video koji
+                        dolaze iz TMDB servisa se ne preuzimaju već se samo sprema putanja u bazu koja se koristi u
+                        prikazu.<br>
+                        4. Može postaviti (eng. upload) novi vlastiti multimedijski sadržaj. Kod toga mora ručno dodati
+                        metapodatke ili ih učitati automatski ako je to moguće. Postavljanje sadržaja ide u poseban
+                        direktorij dok se u bazu sprema samo putanja i/ili naziv datoteke.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1. Napravljeno</span><br>
+                        <span class="status-item status-nije-napravljeno">2.Nije napravljeno</span><br>
+                        <span class="status-item status-nije-napravljeno">3. Nije napravljeno</span><br>
+                        <span class="status-item status-nije-napravljeno">4. Nije napravljeno</span><br>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td>Moderator</td>
+                    <td>Kolekcije</td>
+                    <td>
+                        1. Moderator kreira kolekcije.<br>
+                        2. Dodjeljuje korisnike u kolekciju koju mogu njome upravljati. Jedan korisnik može imati više
+                        kolekcija, a jedna kolekcija može imati više korisnika koji njome upravljaju.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1. Napravljeno</span><br>
+                        <span class="status-item status-nije-napravljeno">2. Nije napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Admin</td>
+                    <td>Korisnici</td>
+                    <td>
+                        1. Vidi popis i podatke svih korisnika.
+                        <br>
+                        2. Može blokirati/odblokirati nekog korisnika. Ne može blokirati sam sebe. Blokirani
+                        korisnici su posebno označeni.
+                        <br>
+                        3. Može promijeniti ulogu nekog običnog korisnika u moderatora i obratno.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1.Napravljeno</span>
+                        <br>
+                        <span class="status-item status-napravljeno">2.Napravljeno</span>
+                        <br>
+                        <span class="status-item status-napravljeno">3.Napravljeno</span>
+                    </td>
+                </tr>
+                <tr class="separator">
+                    <td colspan="5">Zadaca 2</td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Registracija</td>
+                    <td>
+                        Dodati reCaptcha v3 sustav na obrazac registracije.
+                    </td>
+                    <td>
+                        <span class="status-item status-nije-napravljeno">1 Nije napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Aktivacija</td>
+                    <td>
+                        Dodati aktivaciju računa putem e-maila.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1 Napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Gost</td>
+                    <td>Prijava</td>
+                    <td>
+                        Korisnik se ne može prijaviti ukoliko mu račun nije aktivan.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1 Napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Korisnik</td>
+                    <td>Pretraživanje</td>
+                    <td>
+                        Kod prijavljenog korisnika za javni multimedijski sadžraj dodati pretraživanje po nazivu
+                        (tekstualno). Mora biti upisano minimalno 3 znaka da bi se pretraživalo. Samo pretraživanje radi
+                        poslužiteljska strana koja vraća samo potrebne podatke klijentu.
+                    </td>
+                    <td>
+                        <span class="status-item status-napravljeno">1 Napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Korisnik</td>
+                    <td>Pretraživanje</td>
+                    <td>
+                        Kod prijavljenog korisnik za javni multimedijski sadržaj dodati filtriranje po autoru (odabir),
+                        datumu od (odabir datuma) i/ili datumu do (odabir datuma). Moguće je filtrirati po samo jednom
+                        ili svim poljima istovremeno. Ako ništa nije odabrano, ne vraća se ništa. Samo filtriranje radi
+                        poslužiteljska strana koja vraća samo potrebne podatke klijentu.
+                    </td>
+                    <td>
+                        <span class="status-item status-nije-napravljeno">1 Nije napravljeno</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Korisnik</td>
+                    <td>Pretraživanje</td>
+                    <td>
+                        Implementirati da se podaci prikazuju po stranicama kod fltriranja (stavka 16) i pretraživanja
+                        (stavka 15).
+                    </td>
+                    <td>
+                        <span class="status-item status-nije-napravljeno">1 Nije napravljeno</span>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+        <h2>Nefunkcionalni zahtjevi zadace 2.</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Zahtjev</th>
+                    <th>Opis</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dokumentacija</td>
+                    <td>3.Dokumentacija ugrađena unutar angular aplikacije</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+                <tr>
+                    <td>Kompajliranje i pokretanje</td>
+                    <td>4.package.json konfiguriran za pokretanje: npm run zadaca,port 12222, lokalno</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+                <tr>
+                    <td>Posluživanje aplikacije</td>
+                    <td>5. Poslužitelj poslužuje Angular na korijenskoj putanji /</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+                <tr>
+                    <td>Rest i komunikacija</td>
+                    <td>7. REST servis je proširen za potpunu podršku angular aplikaciji, komunikacija se desava putem
+                        HttpClient klase.</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+                <tr>
+                    <td>JWT zaštita</td>
+                    <td>8.JWT zaštita ugradjena na minimalno 3 get metode</td>
+                    <td class="status-item status-nije-napravljeno"> Nije napravljeno</td>
+                </tr>
+                <tr>
+                    <td>Tehnologija klijenta</td>
+                    <td>Prebačeno sve u angular (SCSS i TypeScript)</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+                <tr>
+                    <td>Vanjska konfiguracija</td>
+                    <td>Bazična adresa i port se čitaju iz config.json</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+                <tr>
+                    <td>Sass dizajn</td>
+                    <td>Dizajn urađen SCSS-om</td>
+                    <td class="status-item status-napravljeno">Napravljeno</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="container">
+        <h2>Specifikacija Implementacije Servisa</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metoda</th>
+                    <th>URL / Putanja</th>
+                    <th>Funkcionalnost</th>
+                    <th>Uloga</th>
+                    <th>Povratne vrijednosti</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="separator">
+                    <td colspan="5">TMDB Servis</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/tmdb/filmovi</td>
+                    <td>Pretraživanje filmova</td>
+                    <td>Prijavljeni</td>
+                    <td>200 OK: JSON lista filmova, 401 : "Neautoriziran pristup", 417:"Neocekivani podatci"</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/kolekcije/meta/:tmdbId</td>
+                    <td>Dohvat metapodataka</td>
+                    <td>Prijavljeni</td>
+                    <td>Metoda vraća status 200 OK i JSON s detaljima o filmu (budžet, žanrovi, trajanje). U slučaju
+                        neispravnog ID-a ili njegovog nedostatka u URL-u, vraća status 400 Bad Request.Ako je TMDB
+                        servis nedostupan, API ključ neispravan ili se dogodi
+                        neočekivana pogreška u kodu, metoda šalje status 500 s porukom o grešci na poslužitelju.</td>
+                </tr>
+                <tr class="separator">
+                    <td colspan="5">Korisnici</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/korisnici</td>
+                    <td>Dohvat svih korisnika</td>
+                    <td>Admin</td>
+                    <td>Status:200 OK lista korisnika, status:403 ZabranjenPristup, status:500 Greska pri dohvacanju
+                        korisnika</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/aktivacijaRacuna</td>
+                    <td>Aktivacija računa</td>
+                    <td>Registrirani</td>
+                    <td>Metoda vraća status 200 OK uz potvrdu o uspješnoj aktivaciji računa kada se korisničko ime i kod
+                        podudaraju s podacima u bazi. Status 400 Bad Request šalje se ako u zahtjevu nedostaje
+                        korisničko ime ili aktivacijski kod. Status 401 Unauthorized vraća se ako korisnik nije pronađen
+                        ili je uneseni kod neispravan.</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/korisnici/trenutni</td>
+                    <td>Dohvat trenutno prijavljenog</td>
+                    <td>Browser</td>
+                    <td>Metoda vraća status 200 OK uz JSON objekt s podacima o korisniku (ime, ID i uloga) ako je sesija
+                        aktivna i korisnik prijavljen. U slučaju da sesija ne postoji ili korisnik nije autentificiran,
+                        poslužitelj šalje status 401 Unauthorized uz poruku da korisnik nije prijavljen.</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/korisnici/odjava</td>
+                    <td>Uništavanje sesije i odjava</td>
+                    <td>Korisnik</td>
+                    <td>Metoda vraća status 200 OK uz potvrdu o uspjehu nakon što uspješno uništi korisničku sesiju na
+                        poslužitelju i obriše identifikacijski kolačić iz preglednika. U slučaju da se dogodi
+                        neočekivana pogreška prilikom uništavanja sesije, poslužitelj šalje status 500 Internal Server
+                        Error uz poruku o grešci pri odjavi.</td>
+                </tr>
+
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td>/api/korisnici</td>
+                    <td>Registracija</td>
+                    <td>Gost</td>
+                    <td>Status:201 Uspjeh, status: 400 Bad Request</td>
+                </tr>
+
+                <tr>
+                    <td><span class="method post">GET</span></td>
+                    <td>/api/korisnici/:korime</td>
+                    <td>Dohvat korisnika</td>
+                    <td>Admin i moderator</td>
+                    <td>200 OK: JSON objekt korisnika 404 Not Found: greska: "nepostojeći resurs" 400 Bad Request:
+                        greska: "Nedostaje korisničko ime"</td>
+                </tr>
+
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td>/api/korisnici/:korime/prijava</td>
+                    <td>Prijava (Login)</td>
+                    <td>Gost</td>
+                    <td>201 Created: status: "uspjeh" (Sesija kreirana) 401 Unauthorized: greska: "Krivi podaci!"
+                        (lozinka) 403 Forbidden: greska: "zabranjen pristup" (blokiran ili previše pokušaja) 404 Not
+                        Found: greska: "nepostojeći resurs"</td>
+                </tr>
+                <tr>
+                    <td><span class="method put">PUT</span></td>
+                    <td>/api/korisnici/:korime</td>
+                    <td>Blokiranje / Promjena uloge</td>
+                    <td>Admin</td>
+                    <td>201 Created: status: "uspjeh"403 Forbidden: greska: "zabranjen pristup" (blokiranje sebe ili
+                        nije admin) 400 Bad Request: greska: "..."(krivi ID uloge ili fali body) 404 Not Found:greska:
+                        "nepostojeći resurs"</td>
+                </tr>
+                <tr class="separator">
+                    <td colspan="5">Kolekcije</td>
+                </tr>
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td>/api/kolekcije</td>
+                    <td>Kreiranje kolekcije</td>
+                    <td>Moderator i Admin</td>
+                    <td>201 Created: status: "uspjeh" 403 Forbidden: greska: "zabranjen pristup" (običan korisnik)
+                        400 Bad Request: greska: "..."(nema naziva ili ID-a) 500 Server Error: Greška sa slikama ili
+                        bazom</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/kolekcije/javne</td>
+                    <td>Javne kolekcije</td>
+                    <td>Gost</td>
+                    <td> Status: 200 lista kolekcija,broj stranice,limit,trenutna stranica / Status:500 "Greška
+                        poslužitelja.</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/kolekcije/vlastite</td>
+                    <td>Vlastite kolekcije</td>
+                    <td>Prijavljeni</td>
+                    <td>Status: 200 lista kolekcija,broj stranice,limit,trenutna stranica / Status:403 zabranjen pristup
+                        / Status:500 "Greška
+                        poslužitelja.
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td>/api/kolekcije/:id/sadrzaj</td>
+                    <td>Sadržaj kolekcije</td>
+                    <td>Prijavljeni</td>
+                    <td>Metoda vraća status 200 OK uz JSON objekt koji sadrži ID vlasnika, popis filmova i status
+                        privatnosti kolekcije. Status 400 Bad Request šalje se ako je proslijeđeni ID kolekcije nevažeći
+                        ili nije broj. U slučaju kvara baze ili neočekivane pogreške pri obradi, poslužitelj vraća
+                        status 500 uz poruku o grešci poslužitelja.
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td>/api/kolekcije/:id/sadrzaj</td>
+                    <td>Dodavanje filma u kolekciju</td>
+                    <td>Prijavljeni</td>
+                    <td>Metoda vraća status 201 Created kada je film uspješno dodan u kolekciju. Status 400 Bad Request
+                        šalje se ako nedostaje ID ili ako film već postoji u toj kolekciji. Status 401 Unauthorized
+                        vraća se ako korisnik nije prijavljen, dok status 500 Internal Server Error označava pogrešku na
+                        poslužitelju.</td>
+                </tr>
+                <tr>
+                    <td><span class="method delete">DELETE</span></td>
+                    <td>/api/kolekcije/:kid/film/:fid</td>
+                    <td>Brisanje filma iz svoje kolekcije</td>
+                    <td>Prijavljeni</td>
+                    <td>Metoda vraća status 200 OK kada je film uspješno obrisan iz kolekcije u bazi podataka. Status
+                        400 Bad Request šalje se ako su poslani parametri nevažeći ili ako zapis koji se pokušava
+                        obrisati ne postoji. Status 401 Unauthorized vraća se ako korisnik nije prijavljen, dok status
+                        500 označava neočekivanu pogrešku na poslužitelju.</td>
+                </tr>
+                <tr>
+                    <td><span class="method put">PUT</span></td>
+                    <td>/api/kolekcije/:id/slika</td>
+                    <td>Javna/privatna kolekcija</td>
+                    <td>Prijavljeni</td>
+                    <td>Metoda vraća status 200 OK kada je status privatnosti kolekcije uspješno ažuriran.Status 401
+                        šalje se ako korisnik nije prijavljen, dok 403 označava da korisnik pokušava mijenjati kolekciju
+                        koja nije u njegovom vlasništvu. Status 404 vraća se ako kolekcija s tim ID-om ne postoji, a
+                        status 500 u slučaju pogreške na poslužitelju.</td>
+                </tr>
+                <tr>
+                    <td><span class="method put">PUT</span></td>
+                    <td>/api/kolekcije/:id/slika</td>
+                    <td>Promjena slike</td>
+                    <td>Prijavljeni</td>
+                    <td>Metoda vraća status 200 OK kada je slika uspješno prenesena, Status 400 šalje se ako datoteka
+                        slike nije primljena. Status 403 vraća se ako korisnik nije prijavljen, ako korisnik pokuša
+                        izmijeniti sliku kolekcije čiji nije vlasnik. U slučaju pogreške pri radu s datotečnim sustavom
+                        ili bazom status 500.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <section id="dodatnaSekcija">
+        <h2>Slika ERA modela:</h2>
+        <div id="dodatnaSlikaKontejner">
+            <img id="dodatnaSlika" [src]="serverUrl + '/dokumentacija/ERAmodel_Zadaca01.png'"
+                alt="Dodatna Slika za Sadržaj">
+        </div>
+    </section>
+</main>

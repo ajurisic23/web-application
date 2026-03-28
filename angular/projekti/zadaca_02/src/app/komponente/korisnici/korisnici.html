@@ -1,0 +1,44 @@
+<main>
+    <h2>Popis korisnika</h2>
+    @if (poruka) { <p class="greska">{{ poruka }}</p> }
+
+    <table id="tablicaKorisnika">
+        <thead>
+            <tr>
+                <th>Korisničko ime</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Opcije</th>
+                <th>Uloga</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (k of korisnici; track k.korime) {
+            <tr [class.blokiran]="k.blokiran === 1">
+                <td>{{ k.korime }}</td>
+                <td>{{ k.email }}</td>
+                <td>{{ k.blokiran === 1 ? 'BLOKIRAN' : 'Aktivan' }}</td>
+                <td>
+                    <button (click)="promijeniStatus(k.korime, k.blokiran)">
+                        {{ k.blokiran === 1 ? 'Deblokiraj' : 'Blokiraj' }}
+                    </button>
+                </td>
+                <td>
+                    @if (k.tip_korisnika_id === 3) {
+                    {{ uloge[3] }}
+                    } @else {
+                    <select (change)="promijeniUlogu(k.korime, $event)">
+                        <option [value]="1" [selected]="k.tip_korisnika_id === 1">Korisnik</option>
+                        <option [value]="2" [selected]="k.tip_korisnika_id === 2">Moderator</option>
+                    </select>
+                    }
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="5">Nema registriranih korisnika ili učitavanje...</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</main>

@@ -1,0 +1,55 @@
+<section>
+    <h2>Pretraživanje filmova</h2>
+    <input type="text" [(ngModel)]="filter" (keyup)="trazi(1)" placeholder="Filtriraj filmove...">
+
+    @if (poruka) {
+    <p id="porukadodan">{{ poruka }}</p>
+    }
+
+    @if (filmovi.length > 0) {
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Naslov</th>
+                <th>Opis</th>
+                <th>Poster</th>
+                <th>Datum</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (f of filmovi; track f.id) {
+            <tr>
+                <td>{{ f.id }}</td>
+                <td>{{ f.title }}</td>
+                <td>{{ f.overview }}</td>
+                <td>
+                    <img [src]="'https://image.tmdb.org/t/p/w600_and_h900_bestv2/' + f.poster_path" width="100">
+                </td>
+                <td>{{ f.release_date }}</td>
+                <td>
+                    <select [(ngModel)]="odabraneKolekcije[f.id]">
+                        <option [ngValue]="undefined" disabled selected>Odaberi kolekciju</option>
+                        @for (k of mojeKolekcije; track k.id) {
+                        <option [value]="k.id">{{ k.naziv }}</option>
+                        }
+                    </select>
+
+                    <button (click)="dodajUStvarnuBazu(f)">Dodaj u kolekciju</button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+
+    @if (stranicenje.ukupno > 1) {
+    <div>
+        <button (click)="trazi(stranicenje.trenutna - 1)" [disabled]="stranicenje.trenutna === 1">Prethodna</button>
+        <span> Stranica {{ stranicenje.trenutna }} od {{ stranicenje.ukupno }} </span>
+        <button (click)="trazi(stranicenje.trenutna + 1)"
+            [disabled]="stranicenje.trenutna === stranicenje.ukupno">Sljedeća</button>
+    </div>
+    }
+</section>

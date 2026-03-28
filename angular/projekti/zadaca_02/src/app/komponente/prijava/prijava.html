@@ -1,0 +1,39 @@
+<section class="forma-kontejner">
+    <h2>Prijava</h2>
+
+    <form #f="ngForm" (ngSubmit)="prijaviKorisnika(f)">
+        <div class="polje-forme">
+            <label for="korime">Korisničko ime:</label>
+            <input type="text" id="korime" name="korime" ngModel placeholder="Unesite korisničko ime">
+        </div>
+
+        <div class="polje-forme">
+            <label for="lozinka">Lozinka:</label>
+            <input type="password" id="lozinka" name="lozinka" ngModel placeholder="Unesite lozinku">
+        </div>
+
+        <button type="submit">Prijavi se</button>
+    </form>
+
+    @if (poruka) {
+    <div class="alert alert-danger">
+        {{ poruka }}
+    </div>
+    }
+
+    @if (uspjehPoruka) {
+    <div class="alert alert-success">
+        {{ uspjehPoruka }}
+    </div>
+    }
+
+    <div class="podatci-za-prijavu">
+        <p><strong>Podatci za prijavu:</strong></p>
+        <ul>
+            <li>Korisničko ime: <strong>admin</strong> | Lozinka: <strong>rwa</strong></li>
+            <li>Korisničko ime: <strong>moderator</strong> | Lozinka: <strong>rwa</strong></li>
+            <li>Korisničko ime: <strong>obican</strong> | Lozinka: <strong>rwa</strong></li>
+        </ul>
+    </div>
+
+</section>

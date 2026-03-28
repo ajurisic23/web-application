@@ -1,0 +1,41 @@
+@import "../../../styles.scss";
+
+section {
+  @include stil-forme-kartica(400px);
+}
+.podatci-za-prijavu {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #495057;
+
+  p {
+    margin-bottom: 10px;
+    color: #212529;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 5px 0;
+      border-bottom: 1px dashed #ced4da;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      strong {
+        color: #007bff;
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+<main>
+    <section>
+        @if (poruka) { <div id="poruka">{{ poruka }}</div> }
+
+        <h1>Moje kolekcije</h1>
+        @if (auth.uloga >= 2) {
+        <div class="forma-kolekcija">
+            <h3>Kreiraj novu kolekciju</h3>
+            <input type="text" [(ngModel)]="noviNaziv" placeholder="Naziv kolekcije">
+            <textarea [(ngModel)]="noviOpis" placeholder="Opis kolekcije"></textarea>
+            <label class="statuskolekcije">
+                <input type="checkbox" [(ngModel)]="jePrivatna"> Privatna kolekcija
+            </label>
+            <input type="file" (change)="naPromjenuSlike($event)">
+            <button id="spremi" (click)="rukujKreiranjemKolekcije()">Spremi</button>
+        </div>
+        }
+        <hr>
+
+        <div id="listaVlastitihKolekcija">
+            @if (ucitavanje) {
+            <p>Učitavanje vaših kolekcija...</p>
+            } @else {
+            @if (kolekcije.length === 0) {
+            <p>Trenutno ne upravljate nijednom kolekcijom.</p>
+            } @else {
+            <div class="sadrzaj-okvir">
+                <div class="kolekcije-grid">
+                    @for (k of kolekcije; track k.id) {
+                    <div class="kolekcija-kartica">
+                        <img [src]="dajPutnjuSlike(k.putanja_slike)" alt="Istaknuta slika" class="istaknuta-slika"
+                            (click)="otvoriKolekciju(k.id)">
+                        <h3>{{ k.naziv }} ({{ k.privatna === 1 ? 'Privatna' : 'Javna' }})</h3>
+                        <p>{{ k.opis || "Nema opisa." }}</p>
+                        <div class="akcije">
+                            <button class="moj-gumb" (click)="otvoriKolekciju(k.id)"
+                                style="cursor: pointer;">Pregledaj</button>
+                            <label [for]="['file-' + k.id]" class="moj-gumb">
+                                Uredi sliku
+                            </label>
+                            <input [id]="['file-' + k.id]" type="file" (change)="naPromjenuSlikeUredi($event, k.id)"
+                                hidden accept="image/*">
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+            }
+            }
+        </div>
+
+        @if (ukupnoStranica > 1) {
+        <div id="navigacijaStranica">
+            <span id="infoStranicenja">Stranica {{ trenutnaStranica }} od {{ ukupnoStranica }}.</span>
+            <div id="navigacijaGumbi">
+                @for (s of [].constructor(ukupnoStranica); track i; let i = $index) {
+                <button class="stranica-gumb" [class.aktivan]="(i + 1) === trenutnaStranica"
+                    (click)="prikazVlastitihKolekcija(i + 1)">
+                    {{ i + 1 }}
+                </button>
+                }
+            </div>
+        </div>
+        }
+    </section>
+</main>

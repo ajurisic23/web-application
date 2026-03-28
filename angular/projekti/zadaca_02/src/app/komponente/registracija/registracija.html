@@ -1,0 +1,51 @@
+<section class="forma-kontejner">
+    <h2>Registracija</h2>
+
+    <form #f="ngForm" (ngSubmit)="registriraj(f)">
+        <div class="polje-forme">
+            <label>Ime:</label>
+            <input type="text" name="ime" ngModel placeholder="Vaše ime">
+        </div>
+
+        <div class="polje-forme">
+            <label>Prezime:</label>
+            <input type="text" name="prezime" ngModel placeholder="Vaše prezime">
+        </div>
+
+        <div class="polje-forme">
+            <label>Adresa:</label>
+            <input type="text" name="adresa" ngModel placeholder="Ulica i kućni broj">
+        </div>
+
+        <div class="polje-forme">
+            <label>Telefon:</label>
+            <input type="text" name="telefon" ngModel placeholder="Broj telefona">
+        </div>
+
+        <div class="polje-forme">
+            <label>Dob:</label>
+            <input type="text" name="dob" ngModel placeholder="Broj godina">
+        </div>
+
+        <div class="polje-forme">
+            <label>Korisničko ime:</label>
+            <input type="text" name="korime" ngModel placeholder="Odaberite korisničko ime">
+        </div>
+
+        <div class="polje-forme">
+            <label>Lozinka:</label>
+            <input type="password" name="lozinka" ngModel placeholder="Minimalno 8 znakova">
+        </div>
+
+        <div class="polje-forme">
+            <label>Email:</label>
+            <input type="email" name="email" ngModel placeholder="primjer@email.com">
+        </div>
+
+        <button type="submit">Registriraj se</button>
+    </form>
+
+    @if (poruka) {
+    <p id="poruka" [class.greska]="poruka">{{ poruka }}</p>
+    }
+</section>
