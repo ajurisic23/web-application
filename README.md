@@ -56,5 +56,5 @@ The system supports 4 authorization levels: **Admin > Moderator > Registered Use
    cd angular
    ng serve
    
-  [!IMPORTANT]
+  **IMPORTANT**
   A valid TMDB API key is required to run the application.
